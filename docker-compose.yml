@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      - SEARCH_AI_SERVICES_URL=${SEARCH_AI_SERVICES_URL:-http://host.docker.internal:8001}
+      - SEARCH_PRODUCT_COLLECTION=${SEARCH_PRODUCT_COLLECTION:-["hscode_jina_v3"]}
+      - SEARCH_SUPPLIER_COLLECTION=${SEARCH_SUPPLIER_COLLECTION:-["hscode_jina_v3"]}
+      - SEARCH_BUYER_COLLECTION=${SEARCH_BUYER_COLLECTION:-["hscode_jina_v3"]}
+      - SEARCH_EXPLORE_MARKET_COLLECTION=${SEARCH_EXPLORE_MARKET_COLLECTION:-["hscode_jina_v3"]}
+      - SEARCH_DEFAULT_TOP_K=${SEARCH_DEFAULT_TOP_K:-10}
+      - SEARCH_LOG_LEVEL=${SEARCH_LOG_LEVEL:-INFO}
+      - SEARCH_KAFKA_ENABLED=${SEARCH_KAFKA_ENABLED:-true}
+      - SEARCH_KAFKA_SEARCH_TOPIC=${SEARCH_KAFKA_SEARCH_TOPIC:-search-events}
+      - SEARCH_KAFKA_CONSUMER_GROUP=${SEARCH_KAFKA_CONSUMER_GROUP:-search-service}
+      - KAFKA_BROKER_URLS=${KAFKA_BROKER_URLS:-host.docker.internal:9092}
+      - KAFKA_SECURITY_PROTOCOL=${KAFKA_SECURITY_PROTOCOL:-PLAINTEXT}
+      - KAFKA_SASL_MECHANISM=${KAFKA_SASL_MECHANISM:-}
+      - KAFKA_USERNAME=${KAFKA_USERNAME:-}
+      - KAFKA_PASSWORD=${KAFKA_PASSWORD:-}
+    env_file:
+      - .env
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

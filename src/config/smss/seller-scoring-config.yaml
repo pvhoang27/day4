@@ -1,0 +1,104 @@
+seller_score_version: "v1.0"
+
+dimension_weights:
+  identity: 0.25
+  product: 0.30
+  trade: 0.25
+  trust: 0.20
+
+dimensions:
+  identity:
+    fields:
+      tax_id:
+        input_key: "tax_id_score"
+        weight: 0.30
+        active: true
+
+      legal_name:
+        input_key: "legal_name_score"
+        weight: 0.25
+        active: true
+
+      business_type:
+        input_key: "business_type_score"
+        weight: 0.15
+        active: true
+
+      location:
+        input_key: "location_score"
+        weight: 0.15
+        active: true
+
+      description:
+        input_key: "description_score"
+        weight: 0.10
+        active: true
+
+      logo:
+        input_key: "logo_score"
+        weight: 0.05
+        active: true
+
+  trade:
+    fields:
+      moq_range:
+        input_key: "moq_range_score"
+        weight: 0.28
+        active: true
+
+      lead_time:
+        input_key: "lead_time_score"
+        weight: 0.25
+        active: true
+
+      markets_served:
+        input_key: "markets_served_score"
+        weight: 0.20
+        active: true
+
+      capability_oem_odm:
+        input_key: "capability_oem_odm_score"
+        weight: 0.17
+        active: true
+
+      payment_terms:
+        input_key: "payment_terms_score"
+        weight: 0.06
+        active: true
+
+      incoterms:
+        input_key: "incoterms_score"
+        weight: 0.04
+        active: true
+
+  trust:
+    fields:
+      business_verified:
+        input_key: "business_verified_score"
+        weight: 0.30
+        active: true
+
+      response_rate:
+        input_key: "response_rate_score"
+        weight: 0.25
+        active: true
+
+      factory_photos:
+        input_key: "factory_photos_score"
+        weight: 0.18
+        active: true
+
+      certifications:
+        input_key: "certifications_score"
+        weight: 0.15
+        active: true
+
+      website_verified:
+        input_key: "website_verified_score"
+        weight: 0.08
+        active: true
+
+      transaction_history:
+        input_key: "transaction_history_score"
+        weight: 0.04
+        active: true
